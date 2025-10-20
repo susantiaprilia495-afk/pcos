@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Game Petualangan Naratif: Kesadaran PCOS</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; background-color: #f0f8ff; }
+        h1, h2 { color: #2e8b57; }
+        .stats { background-color: #e0f7fa; padding: 10px; border-radius: 5px; margin-bottom: 20px; }
+        .choice { margin: 10px 0; }
+        button { padding: 10px 20px; margin: 5px; background-color: #4caf50; color: white; border: none; border-radius: 5px; cursor: pointer; }
+        button:hover { background-color: #45a049; }
+        .hidden { display: none; }
+        .science { background-color: #fffacd; padding: 10px; border-left: 5px solid #ffa500; margin: 10px 0; }
+    </style>
+</head>
+<body>
+    <h1>Game Petualangan Naratif: Kesadaran PCOS</h1>
+    <p>Selamat datang! Ikuti kisah Ana dan buat keputusan bijak untuk mengurangi risiko PCOS. Setiap pilihan memengaruhi energi, hormon, dan mood.</p>
+    
+    <div class="stats" id="stats">
+        <h3>Stat Saat Ini</h3>
+        <p>Energi: <span id="energi">50</span>/100</p>
+        <p>Keseimbangan Hormon: <span id="hormon">50</span>/100</p>
+        <p>Suasana Hati: <span id="mood">50</span>/100</p>
+    </div>
+    
+    <div id="story">
+        <h2 id="chapter">Bab 1: Hari Pertama Kesadaran</h2>
+        <p id="text">Kamu adalah Ana, gadis muda yang sibuk dengan kuliah dan pekerjaan paruh waktu. Kamu sering makan cepat saji karena praktis, tapi baru-baru ini kamu merasa lelah dan mood swing. Dokter bilang kamu berisiko PCOS karena gaya hidup tidak sehat. Sekarang, saat makan siang: Apa yang kamu pilih?</p>
+        <div class="choice">
+            <button onclick="choose(1, 'burger')">1. Burger cepat saji (tidak sehat)</button>
+            <button onclick="choose(2, 'salad')">2. Salad segar (sehat)</button>
+        </div>
+    </div>
+    
+    <div id="science" class="science hidden">
+        <h3>Penjelasan Sains Ringan</h3>
+        <p>Makanan cepat saji seperti burger sering tinggi gula, lemak jenuh, dan karbohidrat olahan. Ini dapat memicu resistensi insulin, di mana tubuh tidak merespons insulin dengan baik. Resistensi insulin mengganggu keseimbangan hormon, meningkatkan risiko PCOS (Polycystic Ovary Syndrome), yang melibatkan ketidakseimbangan hormon seperti insulin, estrogen, dan progesteron. PCOS dapat menyebabkan gejala seperti siklus menstruasi tidak teratur, jerawat, dan kesulitan hamil. Pilihan sehat seperti salad membantu menjaga kadar gula darah stabil dan hormon seimbang.</p>
+    </div>
+    
+    <div id="end" class="hidden">
+        <h2>Akhir Cerita</h2>
+        <p id="endText"></p>
+    </div>
+    
+    <script>
+        let energi = 50;
+        let hormon = 50;
+        let mood = 50;
+        let chapter = 1;
+        
+        function updateStats() {
+            document.getElementById('energi').textContent = energi;
+            document.getElementById('hormon').textContent = hormon;
+            document.getElementById('mood').textContent = mood;
+        }
+        
+        function choose(option, type) {
+            if (chapter === 1) {
+                if (option === 1) {
+                    energi -= 10;
+                    hormon -= 15;
+                    mood -= 5;
+                    document.getElementById('text').textContent = "Kamu memilih burger. Rasanya enak, tapi perutmu terasa berat.";
+                } else {
+                    energi += 10;
+                    hormon += 10;
+                    mood += 5;
+                    document.getElementById('text').textContent = "Kamu memilih salad. Tubuhmu merasa lebih ringan dan segar.";
+                }
+                document.getElementById('science').classList.remove('hidden');
+                setTimeout(() => {
+                    chapter = 2;
+                    document.getElementById('chapter').textContent = "Bab 2: Malam Hari";
+                    document.getElementById('text').textContent = "Setelah makan, kamu harus memutuskan rutinitas malam. 1. Begadang nonton drama (tidak sehat) 2. Tidur tepat waktu (sehat)";
+                    document.getElementById('science').classList.add('hidden');
+                }, 3000);
+            } else if (chapter === 2) {
+                if (option === 1) {
+                    energi -= 15;
+                    hormon -= 10;
+                    mood += 5;
+                    document.getElementById('text').textContent = "Kamu begadang. Seru, tapi besok pagi kamu lelah.";
+                } else {
+                    energi += 15;
+                    hormon += 10;
+                    mood += 10;
+                    document.getElementById('text').textContent = "Kamu tidur tepat waktu. Bangun pagi dengan energi penuh.";
+                }
+                setTimeout(() => {
+                    chapter = 3;
+                    document.getElementById('chapter').textContent = "Bab 3: Hari Kedua";
+                    document.getElementById('text').textContent = "Kamu merasa gejala PCOS mulai muncul: jerawat dan siklus tidak teratur. Saat sarapan: Apa yang kamu pilih? 1. Donat manis dan kopi (tidak sehat) 2. Oatmeal dan jus buah (sehat)";
+                }, 3000);
+            } else if (chapter === 3) {
+                if (option === 1) {
+                    energi -= 10;
+                    hormon -= 20;
+                    mood -= 10;
+                    document.getElementById('text').textContent = "Kamu memilih donat. Gula darah naik drastis, membuatmu lelah.";
+                    document.getElementById('science').classList.remove('hidden');
+                } else {
+                    energi += 10;
+                    hormon += 15;
+                    mood += 10;
+                    document.getElementById('text').textContent = "Kamu memilih oatmeal. Energi stabil sepanjang hari.";
+                    document.getElementById('science').classList.remove('hidden');
+                }
+                setTimeout(() => {
+                    chapter = 4;
+                    document.getElementById('chapter').textContent = "Bab 4: Aktivitas Fisik";
+                    document.getElementById('text').textContent = "Untuk mengatasi risiko PCOS, kamu perlu olahraga. 1. Rebahan di sofa nonton TV (tidak sehat) 2. Jalan kaki 30 menit (sehat)";
+                    document.getElementById('science').classList.add('hidden');
+                }, 3000);
+            } else if (chapter === 4) {
+                if (option === 1) {
+                    energi -= 10;
+                    hormon -= 15;
+                    mood -= 5;
+                    document.getElementById('text').textContent = "Kamu rebahan. Tubuhmu semakin lemas.";
+                } else {
+                    energi += 20;
+                    hormon += 20;
+                    mood += 15;
+                    document.getElementById('text').textContent = "Kamu jalan kaki. Hormon lebih seimbang, mood membaik.";
+                }
+                setTimeout(() => {
+                    document.getElementById('story').classList.add('hidden');
+                    document.getElementById('end').classList.remove('hidden');
+                    let endText = "";
+                    if (hormon >= 70 && energi >= 60 && mood >= 60) {
+                        endText = "Selamat! Dengan pilihan sehat, risiko PCOS kamu berkurang. Kamu merasa lebih sehat dan bahagia. Ingat: Gaya hidup sehat seperti makan bergizi, tidur cukup, dan olahraga dapat mencegah PCOS.";
+                    } else if (hormon >= 40 && energi >= 40 && mood >= 40) {
+                        endText = "Lumayan. Kamu mulai sadar, tapi masih perlu perbaikan. Gejala PCOS berkurang sedikit. Tips: Kurangi makanan cepat saji untuk menjaga insulin stabil.";
+                    } else {
+                        endText = "Sayangnya, pilihan tidak sehat membuat risiko PCOS meningkat. Kamu merasa lelah dan tidak seimbang. Belajar dari ini: Konsultasi dokter dan ubah kebiasaan untuk kesehatan hormon.";
+                    }
+                    document.getElementById('endText').textContent = endText;
+                }, 3000);
+            }
+            updateStats();
+        }
+    </script>
+</body>
+</html>
